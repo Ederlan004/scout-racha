@@ -24,16 +24,11 @@ jobs:
           distribution: "temurin"
           java-version: "17"
 
-      - name: Configurar Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: "stable"
-
       - name: Instalar Flet
         run: pip install -r requirements.txt
 
       - name: Compilar APK
-        run: flet build apk --project "Scout do Racha" --product "Scout do Racha"
+        run: flet build apk --project scout-racha --product "Scout do Racha" --yes
 
       - name: Disponibilizar APK para download
         uses: actions/upload-artifact@v4
