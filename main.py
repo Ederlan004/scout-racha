@@ -101,3 +101,17 @@ def main(page: ft.Page):
             atualizar_tela()
 
     botao_add = ft.IconButton(
+        icon=ft.Icons.PERSON_ADD, on_click=adicionar_jogador
+    )
+    linha_cadastro = ft.Row([campo_nome, botao_add])
+
+    # 8. Monta a tela dentro de uma SafeArea
+    conteudo = ft.Column(
+        [titulo, subtitulo, linha_cadastro, ft.Divider(), lista_visual],
+        expand=True,
+    )
+    page.add(ft.SafeArea(conteudo, expand=True))
+    atualizar_tela()
+
+
+ft.run(main)
